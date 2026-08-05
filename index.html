@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<title>Uniek Bestratingen — stratenmaker in het Westland sinds 1997</title>
+<meta name="description" content="Uniek Bestratingen verzorgt bestratingswerk voor particulieren, bedrijven en VVE's in het Westland. Al sinds 1997 ervaren en betrouwbaar, met garantie op vakwerk." />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="foto/logo.jpg" />
+<style>
+  /* Bewuste keuze: één doorlopend zwart/geel ontwerp, ongeacht licht/donker-instelling van de kijker */
+  :root{
+    --bg:#131418;
+    --bg-elevated:#1D1F24;
+    --ink:#F4F3EE;
+    --ink-soft:#ACACA6;
+    --accent:#F0B429;
+    --accent-ink:#131418;
+    --accent-2:#7A7C82;
+    --line:rgba(244,243,238,0.14);
+    --pave-base:#202126;
+    color-scheme: dark;
+  }
+  :root[data-theme="dark"]{
+    --bg:#131418; --bg-elevated:#1D1F24; --ink:#F4F3EE; --ink-soft:#ACACA6;
+    --accent:#F0B429; --accent-ink:#131418; --accent-2:#7A7C82;
+    --line:rgba(244,243,238,0.14);
+    color-scheme: dark;
+  }
+  :root[data-theme="light"]{
+    --bg:#131418; --bg-elevated:#1D1F24; --ink:#F4F3EE; --ink-soft:#ACACA6;
+    --accent:#F0B429; --accent-ink:#131418; --accent-2:#7A7C82;
+    --line:rgba(244,243,238,0.14);
+    color-scheme: dark;
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:ui-serif,"Iowan Old Style","Palatino Linotype","URW Palladio L",Georgia,serif;
+    font-weight:700;
+    text-wrap:balance;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  h1{ font-size:1.5em; }
+  a{ color:inherit; }
+  img,svg{ display:block; max-width:100%; }
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+  .wrap{ max-width:1180px; margin:0 auto; padding-inline:clamp(1.25rem,4vw,2.5rem); }
+  .page{ display:none; }
+  .page.active{ display:block; }
+  .lightbox-overlay{
+    position:fixed; inset:0; z-index:100; background:rgba(10,11,13,0.92);
+    display:flex; align-items:center; justify-content:center; padding:clamp(1.5rem,5vw,4rem);
+  }
+  .lightbox-overlay[hidden]{ display:none; }
+  .lightbox-overlay img{ max-width:100%; max-height:100%; border-radius:6px; }
+  .lightbox-close{
+    position:absolute; top:1.25rem; right:clamp(1.25rem,4vw,2.5rem);
+    width:2.5rem; height:2.5rem; border-radius:50%; border:1px solid var(--line);
+    background:var(--bg-elevated); color:var(--ink); font-size:1.3rem; line-height:1;
+    cursor:pointer;
+  }
+  .lightbox-close:hover{ border-color:var(--accent); color:var(--accent); }
+
+  /* ---------- carousel ---------- */
+  .carousel{ position:relative; border-radius:6px; overflow:hidden; border:1px solid var(--line); }
+  .carousel-track{
+    display:flex; transition:transform 0.5s ease;
+    aspect-ratio:16/9;
+  }
+  @media (prefers-reduced-motion:reduce){ .carousel-track{ transition:none; } }
+  .carousel-slide{
+    position:relative; flex:0 0 100%; aspect-ratio:16/9; cursor:zoom-in;
+  }
+  .carousel-slide img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .carousel-slide .carousel-caption{
+    position:absolute; inset:auto 0 0 0;
+    background:linear-gradient(transparent, rgba(0,0,0,0.7));
+    color:var(--ink); font-size:0.9rem; font-weight:600;
+    padding:2.5rem 1.25rem 1rem;
+  }
+  .carousel-arrow{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:2.5rem; height:2.5rem; border-radius:50%; border:1px solid var(--line);
+    background:var(--bg-elevated); color:var(--ink); font-size:1.4rem; line-height:1;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+  }
+  .carousel-arrow:hover{ border-color:var(--accent); color:var(--accent); }
+  .carousel-arrow.prev{ left:1rem; }
+  .carousel-arrow.next{ right:1rem; }
+  .carousel-dots{
+    position:absolute; bottom:1rem; left:50%; transform:translateX(-50%);
+    display:flex; gap:0.5rem;
+  }
+  .carousel-dots button{
+    width:0.55rem; height:0.55rem; border-radius:50%; border:none;
+    background:rgba(244,243,238,0.4); padding:0; cursor:pointer;
+  }
+  .carousel-dots button[aria-current="true"]{ background:var(--accent); }
+  .eyebrow{
+    font-size:0.75rem; font-weight:700; text-transform:uppercase;
+    letter-spacing:0.14em; color:var(--accent);
+  }
+
+  .photo-frame{
+    border-radius:6px; overflow:hidden; border:1px solid var(--line);
+    aspect-ratio:4/5; background:var(--pave-base);
+  }
+  .photo-frame img{ width:100%; height:100%; object-fit:cover; }
+  .photo-caption{
+    margin-top:0.75rem; font-size:0.8rem; font-weight:600;
+    text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-soft); text-align:center;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:10;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .headerbar{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; padding-block:1rem; gap:0.75rem 1rem; }
+  @media (max-width:640px){
+    .headerbar{ justify-content:center; text-align:center; }
+    .headerbar nav{
+      order:3; width:100%; box-sizing:border-box;
+      display:grid; grid-template-columns:repeat(3, 1fr); gap:0.6rem 0.4rem;
+      padding-top:0.6rem; border-top:1px solid var(--line); font-size:0.82rem;
+    }
+    .headerbar nav a{ display:block; text-align:center; }
+    .headerbar .call-btn{
+      display:flex; order:4; width:100%; box-sizing:border-box; margin-top:0.7rem;
+      align-items:center; justify-content:center; gap:0.5rem;
+      background:var(--accent); color:var(--accent-ink);
+      padding:0.7rem 1rem; border-radius:5px; text-decoration:none;
+      font-size:0.95rem; font-weight:600;
+    }
+  }
+  @media (max-width:480px){
+    .logo-tagline{ display:none; }
+    .logo-mark{ height:3.75rem; }
+  }
+  .logo{ display:flex; align-items:center; gap:0.75rem; line-height:1.05; text-decoration:none; }
+  .logo-mark{ height:5.5rem; width:auto; border-radius:4px; flex-shrink:0; }
+  @media (min-width:640px){ .logo-mark{ height:8.5rem; } }
+  .logo-tagline{ font-size:0.7rem; color:var(--ink-soft); letter-spacing:0.1em; text-transform:uppercase; }
+  nav{ display:flex; flex-wrap:wrap; gap:clamp(0.9rem,2vw,1.75rem); font-size:0.92rem; }
+  nav a{ text-decoration:none; padding-block:0.25rem; border-bottom:2px solid transparent; }
+  nav a:hover{ border-color:var(--accent); }
+  nav a[aria-current="page"]{ color:var(--accent); border-color:var(--accent); }
+  .call-btn{
+    display:none;
+  }
+  @media (min-width:640px){
+    .call-btn{
+      display:inline-flex; align-items:center; gap:0.5rem;
+      background:var(--accent); color:var(--accent-ink);
+      padding:0.55rem 1rem; border-radius:5px; text-decoration:none;
+      font-size:0.88rem; font-weight:600; white-space:nowrap;
+    }
+  }
+
+  /* ---------- hero ---------- */
+  .hero{ position:relative; overflow:hidden; }
+  .hero-bg{ position:absolute; inset:0; }
+  .hero-bg img{ width:100%; height:100%; object-fit:cover; object-position:center 25%; }
+  .hero-bg::after{
+    content:""; position:absolute; inset:0;
+    background:
+      linear-gradient(105deg, rgba(8,9,11,0.97) 0%, rgba(8,9,11,0.94) 42%, rgba(8,9,11,0.55) 68%, rgba(8,9,11,0.15) 85%),
+      linear-gradient(180deg, rgba(13,14,16,0.35) 0%, rgba(13,14,16,0.55) 55%, var(--bg) 96%);
+  }
+  .hero-inner{
+    position:relative; padding-block:clamp(4rem,12vw,7.5rem) clamp(3rem,8vw,5rem);
+  }
+  .badge-seal{
+    position:absolute; top:clamp(1.5rem,4vw,2.5rem); right:clamp(1.25rem,4vw,2.5rem);
+    width:5.5rem; height:5.5rem; border-radius:50%; border:1.5px solid var(--accent);
+    display:none; flex-direction:column; align-items:center; justify-content:center;
+    transform:rotate(-8deg); text-align:center;
+  }
+  .badge-seal span{ font-size:0.6rem; letter-spacing:0.14em; color:var(--accent); font-weight:700; }
+  .badge-seal strong{ font-family:ui-serif,Georgia,serif; font-size:1.3rem; color:var(--ink); line-height:1.1; }
+  @media (min-width:560px){ .badge-seal{ display:flex; } }
+  .hero h1{ font-size:clamp(2.5rem,1.9rem + 3vw,4.2rem); max-width:16ch; margin-block:0.6rem 1.1rem; text-shadow:0 2px 18px rgba(0,0,0,0.5); }
+  .hero p{ max-width:52ch; font-size:1.08rem; color:var(--ink-soft); margin-bottom:1.75rem; text-shadow:0 1px 12px rgba(0,0,0,0.6); }
+  .cta-row{ display:flex; flex-wrap:wrap; gap:0.9rem; }
+  .hero-note{ margin:1rem 0 0; font-size:0.85rem; color:var(--ink-soft); }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    padding:0.85rem 1.5rem; border-radius:5px; text-decoration:none;
+    font-weight:600; font-size:0.95rem; border:1px solid transparent;
+  }
+  .btn-primary{ background:var(--accent); color:var(--accent-ink); }
+  .btn-secondary{ background:transparent; color:var(--ink); border-color:var(--line); }
+  .btn-secondary:hover{ border-color:var(--accent); color:var(--accent); }
+
+  /* ---------- pijlers (waarom Uniek Bestratingen) ---------- */
+  .pillars{ border-block:1px solid var(--line); background:var(--bg-elevated); }
+  .pillars-inner{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:clamp(2rem,5vw,3rem); padding-block:clamp(2.5rem,6vw,4rem); }
+  .pillar{ border-top:2px solid var(--accent); padding-top:1rem; }
+  .pillar h3{ font-size:1.05rem; margin-bottom:0.5rem; }
+  .pillar p{ margin:0; font-size:0.92rem; color:var(--ink-soft); }
+
+  section{ padding-block:clamp(3rem,7vw,5.5rem); }
+  .section-head{ max-width:60ch; margin-bottom:2.5rem; }
+  .reviews-block{ max-width:46ch; margin-inline:auto; text-align:center; }
+  .reviews-block h2{ margin:0.5rem 0 0.75rem; }
+  .reviews-block > p:not(.form-note){ color:var(--ink-soft); margin-bottom:1.5rem; }
+  .reviews-block .form-note{ margin-top:0.9rem; }
+  .section-head h1, .section-head h2{ font-size:1.5em; margin-top:0.5rem; }
+
+  /* ---------- diensten: rustige lijst i.p.v. kaarten ---------- */
+  .diensten-list{ display:flex; flex-direction:column; }
+  .diensten-list .row{
+    display:grid; grid-template-columns:1.4fr 2fr; gap:1.5rem;
+    padding-block:1.75rem; border-top:1px solid var(--line);
+    align-items:baseline;
+  }
+  .diensten-list .row:last-child{ border-bottom:1px solid var(--line); }
+  .diensten-list h3{ font-size:1.15rem; display:flex; align-items:center; gap:0.65rem; }
+  .diensten-list .dienst-icon{ width:1.4rem; height:1.4rem; flex-shrink:0; }
+  .diensten-list p{ margin:0; color:var(--ink-soft); font-size:0.95rem; max-width:48ch; }
+  @media (max-width:640px){ .diensten-list .row{ grid-template-columns:1fr; gap:0.6rem; } }
+
+  /* ---------- groot projectpaneel ---------- */
+  .showcase{ display:grid; gap:2.5rem; align-items:center; }
+  @media (min-width:860px){ .showcase{ grid-template-columns:1.2fr 1fr; } }
+  .showcase-photo{ aspect-ratio:16/10; border-radius:6px; overflow:hidden; border:1px solid var(--line); }
+  .showcase-photo img{ width:100%; height:100%; object-fit:cover; }
+  .showcase-text p{ font-size:1.05rem; color:var(--ink-soft); }
+
+  /* ---------- werkwijze ---------- */
+  .process-inner{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:2.25rem; counter-reset:stap; }
+  .process-step{ counter-increment:stap; position:relative; padding-left:2.75rem; }
+  .process-step::before{
+    content:counter(stap,decimal-leading-zero); position:absolute; left:0; top:-0.1rem;
+    font-family:ui-serif,Georgia,serif; font-weight:700; font-size:1.1rem; color:var(--accent);
+  }
+  .process-step h3{ font-size:1rem; margin-bottom:0.4rem; }
+  .process-step p{ margin:0; font-size:0.9rem; color:var(--ink-soft); }
+
+  /* ---------- over ons ---------- */
+  .over-ons{ display:grid; grid-template-columns:1fr; gap:2.5rem; align-items:center; }
+  @media (min-width:860px){ .over-ons{ grid-template-columns:0.9fr 1.1fr; } }
+  .over-ons blockquote{ margin:1.25rem 0 0; padding-left:1rem; border-left:3px solid var(--accent-2); color:var(--ink-soft); font-style:italic; }
+
+  /* ---------- contact ---------- */
+  .contact-grid{ display:grid; grid-template-columns:1fr; gap:2.5rem; }
+  @media (min-width:860px){ .contact-grid{ grid-template-columns:0.85fr 1.15fr; } }
+  .contact-card{ background:var(--bg-elevated); border:1px solid var(--line); border-radius:8px; padding:1.75rem; }
+  .contact-card dl{ margin:1.25rem 0 0; display:grid; gap:0.9rem; }
+  .contact-card dt{ font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-soft); }
+  .contact-card dd{ margin:0.15rem 0 0; font-size:1rem; }
+  .maps-link{
+    display:inline-flex; align-items:center; gap:0.5rem;
+    margin-top:1.5rem; padding-top:1.25rem; border-top:1px solid var(--line);
+    font-size:0.9rem; font-weight:600; color:var(--accent); text-decoration:none;
+  }
+  .maps-link:hover{ text-decoration:underline; }
+  form{ display:grid; gap:1rem; }
+  .field{ display:grid; gap:0.4rem; }
+  label{ font-size:0.85rem; font-weight:600; }
+  input,textarea{
+    font:inherit; padding:0.7rem 0.85rem; border-radius:5px;
+    border:1px solid var(--line); background:var(--bg); color:var(--ink);
+  }
+  textarea{ min-height:120px; resize:vertical; }
+  input::placeholder, textarea::placeholder{ color:var(--ink-soft); opacity:0.8; }
+  .form-note{ font-size:0.8rem; color:var(--ink-soft); }
+
+  footer{
+    background:#0A0B0D; color:var(--ink-soft);
+    border-top:1px solid var(--line);
+    padding-block:clamp(2.5rem,6vw,3.5rem); font-size:0.9rem;
+  }
+  footer .wrap{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:2rem; }
+  footer h4{ color:var(--ink); font-family:ui-serif,Georgia,serif; font-size:1rem; margin:0 0 0.75rem; font-weight:700; }
+  footer a{ color:inherit; text-decoration:none; }
+  footer a:hover{ color:var(--accent); }
+  footer p{ margin:0 0 0.4rem; }
+  .footer-bottom{
+    grid-column:1/-1; border-top:1px solid var(--line);
+    margin-top:0.5rem; padding-top:1.25rem; font-size:0.8rem;
+    display:flex; flex-wrap:wrap; gap:0.5rem 1.5rem; justify-content:space-between;
+  }
+
+  @media (prefers-reduced-motion:no-preference){
+    .reveal{ animation:rise 0.6s ease both; }
+  }
+  @keyframes rise{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap headerbar">
+    <a class="logo" href="#" aria-label="Uniek Bestratingen, terug naar home">
+      <img class="logo-mark" src="foto/logo.jpg" alt="Uniek Bestratingen" />
+      <span class="logo-tagline">Stratenmaker &middot; Westland &middot; sinds 1997</span>
+    </a>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#particulieren">Particulieren</a>
+      <a href="#bedrijven">Bedrijven</a>
+      <a href="#over-ons">Over ons</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="call-btn" href="tel:0654952685">06 - 54 95 26 85</a>
+  </div>
+</header>
+
+<main>
+  <div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="foto/machinaal.jpg" alt="" />
+    </div>
+    <div class="wrap hero-inner">
+      <div class="badge-seal reveal" aria-hidden="true"><span>SINDS</span><strong>1997</strong></div>
+      <p class="eyebrow reveal">Stratenmaker &middot; Westland &middot; sinds 1997</p>
+      <h1 class="reveal">Elke steen op zijn plek.</h1>
+      <p class="reveal">Bij Uniek Bestratingen is, zoals de naam al zegt, elke tuin uniek. Sinds 1997 kiezen particulieren, bedrijven en VVE&rsquo;s in het Westland voor kwaliteitsmateriaal, duidelijke communicatie en garantie op vakwerk.</p>
+      <div class="cta-row reveal">
+        <a class="btn btn-primary" href="#contact">Offerte aanvragen</a>
+        <a class="btn btn-secondary" href="#particulieren">Bekijk ons werk</a>
+      </div>
+      <p class="hero-note reveal">Vraag vandaag nog vrijblijvend meer informatie aan.</p>
+    </div>
+  </section>
+
+  <div class="pillars">
+    <div class="wrap pillars-inner">
+      <div class="pillar">
+        <h3>Ervaren &amp; betrouwbaar</h3>
+        <p>Sinds 1997 werken wij met kwaliteitsmaterialen, duidelijke communicatie en garantie op vakwerk.</p>
+      </div>
+      <div class="pillar">
+        <h3>Geen werk te groot of te klein</h3>
+        <p>Van rotondes, woonwijken en winkelpleinen tot een enkele particuliere tuin.</p>
+      </div>
+      <div class="pillar">
+        <h3>Eén vast aanspreekpunt</h3>
+        <p>Boudewijn denkt mee van het eerste gesprek tot de laatste steen, zonder tussenlagen.</p>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Een impressie</p>
+        <h2>Bekijk ons werk</h2>
+      </div>
+      <div class="carousel" data-carousel-source="marked">
+        <div class="carousel-track"></div>
+        <button class="carousel-arrow prev" type="button" aria-label="Vorige foto">&#8249;</button>
+        <button class="carousel-arrow next" type="button" aria-label="Volgende foto">&#8250;</button>
+        <div class="carousel-dots"></div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="page" id="page-particulieren">
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Particulieren</p>
+        <h1>Bestrating op maat voor uw tuin</h1>
+        <p>Kies voor een ervaren, betrouwbare stratenmaker, die werkt met kwaliteitsmaterialen, duidelijke communicatie biedt en garantie op vakwerk levert. Iedereen is uniek &mdash; daarom is ook elke tuin uniek.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Offerte aanvragen</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--bg-elevated); border-block:1px solid var(--line);">
+    <div class="wrap">
+      <div class="diensten-list">
+        <div class="row">
+          <h3><svg class="dienst-icon" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6"><path d="M3 12h18M3 6h18M3 18h18"/></svg>Handmatig bestraten</h3>
+          <p>Precisiewerk voor tuinen, opritten en terrassen bij particulieren.</p>
+        </div>
+        <div class="row">
+          <h3><svg class="dienst-icon" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6"><path d="M12 21c4-2 7-5 7-9a7 7 0 0 0-14 0c0 4 3 7 7 9Z"/></svg>Tuinaanleg</h3>
+          <p>Bestrating als onderdeel van een complete tuininrichting.</p>
+        </div>
+        <div class="row">
+          <h3><svg class="dienst-icon" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6"><path d="M4 17h16M5 17v-6.5l1.8-3.5h10.4l1.8 3.5V17"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>Opritten</h3>
+          <p>Een stevige, nette oprit die tegen een stootje kan.</p>
+        </div>
+        <div class="row">
+          <h3><svg class="dienst-icon" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6"><path d="M12 3v18M4.5 12a7.5 7.5 0 0 1 15 0h-15Z"/><path d="M9.5 21c0-1 1.1-1.5 2.5-1.5s2.5.5 2.5 1.5"/></svg>Terrassen</h3>
+          <p>Terrassen op maat, ingericht om echt van te genieten.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--bg-elevated); border-block:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Projecten</p>
+        <h2>Een greep uit ons particuliere werk</h2>
+      </div>
+      <div class="carousel">
+        <div class="carousel-track">
+          <div class="carousel-slide">
+            <img src="foto/natuursteen.jpg" alt="Natuursteen patio bij de achterdeur" data-carousel-order="6" loading="eager" />
+            <p class="carousel-caption">Uniek Bestratingen</p>
+          </div>
+          <div class="carousel-slide">
+            <img src="foto/tuin.jpg" alt="Strakke lijnen in een onderhoudsarme tuin" data-carousel-order="2" loading="lazy" />
+            <p class="carousel-caption">Uniek Bestratingen</p>
+          </div>
+          <div class="carousel-slide">
+            <img src="foto/particulieren-1.jpg" alt="Bestrating bij de voordeur van een particuliere woning" data-carousel-order="3" loading="lazy" />
+            <p class="carousel-caption">Uniek Bestratingen</p>
+          </div>
+          <div class="carousel-slide">
+            <img src="foto/particulieren-2.jpg" alt="Bestraat zijpad met sierbestrating bij een particuliere woning" data-carousel-order="4" loading="lazy" />
+            <p class="carousel-caption">Uniek Bestratingen</p>
+          </div>
+          <div class="carousel-slide">
+            <img src="foto/straat.jpg" alt="Bestrating in een woonstraat" data-carousel-order="5" loading="lazy" />
+            <p class="carousel-caption">Uniek Bestratingen</p>
+          </div>
+          <div class="carousel-slide">
+            <img src="foto/machinaal.jpg" alt="Machinaal bestraten bij een particuliere woning" data-carousel-order="1" loading="lazy" />
+            <p class="carousel-caption">Uniek Bestratingen</p>
+          </div>
+          <div class="carousel-slide">
+            <img src="foto/oprit1.jpg" alt="Visgraat oprit bij een garage" data-carousel-order="7" loading="lazy" />
+            <p class="carousel-caption">Uniek Bestratingen</p>
+          </div>
+          <div class="carousel-slide">
+            <img src="foto/olijfboom.jpg" alt="Tegelpatio met olijfboom" data-carousel-order="8" loading="lazy" />
+            <p class="carousel-caption">Uniek Bestratingen</p>
+          </div>
+          <div class="carousel-slide">
+            <img src="foto/lounge.jpg" alt="Terras met loungeset" data-carousel-order="9" loading="lazy" />
+            <p class="carousel-caption">Uniek Bestratingen</p>
+          </div>
+          <div class="carousel-slide">
+            <img src="foto/voortuin.jpg" alt="Voortuin met plantenbakken" data-carousel-order="10" loading="lazy" />
+            <p class="carousel-caption">Uniek Bestratingen</p>
+          </div>
+          <div class="carousel-slide">
+            <img src="foto/zijpad.jpg" alt="Zijpad met betontegels" data-carousel-order="11" loading="lazy" />
+            <p class="carousel-caption">Uniek Bestratingen</p>
+          </div>
+        </div>
+        <button class="carousel-arrow prev" type="button" aria-label="Vorige foto">&#8249;</button>
+        <button class="carousel-arrow next" type="button" aria-label="Volgende foto">&#8250;</button>
+        <div class="carousel-dots"></div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="page" id="page-over-ons">
+  <section id="over-ons">
+    <div class="wrap over-ons">
+      <div>
+        <div class="photo-frame">
+          <img src="foto/boudewijn.png" alt="Boudewijn Haslinghuis, contactpersoon van Uniek Bestratingen" loading="lazy" />
+        </div>
+        <p class="photo-caption">Boudewijn Haslinghuis</p>
+      </div>
+      <div>
+        <p class="eyebrow">Over ons</p>
+        <h1>Boudewijn Haslinghuis</h1>
+        <p>In 1997 startte Boudewijn Haslinghuis het bedrijf, en sindsdien is er een behoorlijke portfolio opgebouwd &mdash; van rotondes en winkelpleinen tot particuliere tuinen. Van het eerste telefoontje tot de laatste steen: Boudewijn denkt mee, adviseert over de mogelijkheden en zorgt dat het werk netjes wordt opgeleverd.</p>
+        <p>Uniek Bestratingen werkt inmiddels alweer bijna 30 jaar, en we doen ons best om klanten ook de komende 30 jaar naar volle tevredenheid te helpen &mdash; zowel particulieren als bedrijven.</p>
+        <p>Naast particulier werk, met veel handmatig bestraten, werkt Uniek Bestratingen ook voor veel aannemingsbedrijven en voldoet daarbij aan alle eisen die aan een aannemer worden gesteld. Door strengere controle op de naleving van de Arbo-normen wordt machinaal bestraten steeds vaker toegepast bij grotere opdrachten &mdash; mede dankzij verbeterd steenmateriaal en aangepaste machines.</p>
+        <blockquote>Iedereen is uniek. Daarom is ook elke tuin uniek.</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--bg-elevated); border-block:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Werkwijze</p>
+        <h2>Van eerste gesprek tot oplevering</h2>
+      </div>
+      <div class="process-inner">
+        <div class="process-step">
+          <h3>Adviesgesprek</h3>
+          <p>Boudewijn komt langs, denkt mee over materiaal en indeling, en brengt een offerte uit.</p>
+        </div>
+        <div class="process-step">
+          <h3>Voorbereiding</h3>
+          <p>Planning en levering van materiaal, afgestemd op de situatie ter plekke.</p>
+        </div>
+        <div class="process-step">
+          <h3>Bestraten</h3>
+          <p>Machinaal waar het kan, met de hand waar precisie nodig is.</p>
+        </div>
+        <div class="process-step">
+          <h3>Oplevering</h3>
+          <p>Samen het resultaat bekijken, met nazorg mocht dat nodig zijn.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="page" id="page-bedrijven">
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Bedrijven &amp; VVE&rsquo;s</p>
+        <h1>Ook bedrijven vinden ons al sinds 1997</h1>
+        <p>Uniek Bestratingen beschikt over moderne materialen en werkt met optimaal materieel. Door samen te werken met de juiste partners is geen project te groot, en zorgen wij voor een perfect resultaat.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Offerte aanvragen</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--bg-elevated); border-block:1px solid var(--line);">
+    <div class="wrap">
+      <div class="diensten-list">
+        <div class="row">
+          <h3><svg class="dienst-icon" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6"><rect x="3" y="7" width="13" height="8" rx="1"/><path d="M16 10h3l2 2v3h-5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="17.5" cy="17.5" r="1.5"/></svg>Machinaal bestraten</h3>
+          <p>Efficiënte aanpak voor grotere oppervlaktes en bedrijfsterreinen.</p>
+        </div>
+        <div class="row">
+          <h3><svg class="dienst-icon" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg>Aannemers &amp; bouwbedrijven</h3>
+          <p>Ondersteuning bij bestratingswerk binnen bouwprojecten.</p>
+        </div>
+        <div class="row">
+          <h3><svg class="dienst-icon" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>VVE &amp; instellingen</h3>
+          <p>Onderhoud en aanleg van gemeenschappelijke buitenruimtes, zoals bij verpleeghuizen.</p>
+        </div>
+        <div class="row">
+          <h3><svg class="dienst-icon" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6"><path d="M4 19h16M6 19V9l6-5 6 5v10"/></svg>Infrastructuur</h3>
+          <p>Bestratingswerk voor wegen, paden, goten en de openbare ruimte.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--bg-elevated); border-block:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Projecten</p>
+        <h2>Een greep uit ons zakelijke werk</h2>
+      </div>
+      <div class="carousel">
+        <div class="carousel-track">
+          <div class="carousel-slide">
+            <img src="foto/nieuwbouw.jpg" alt="Bestrating bij nieuwbouw" data-carousel-order="18" loading="eager" />
+            <p class="carousel-caption">Uniek Bestratingen</p>
+          </div>
+          <div class="carousel-slide">
+            <img src="foto/vve.jpg" alt="Buitenruimte van een VVE-project" data-carousel-order="13" loading="lazy" />
+            <p class="carousel-caption">Uniek Bestratingen</p>
+          </div>
+          <div class="carousel-slide">
+            <img src="foto/bedrijfsterrein.jpg" alt="Bestraten van een bedrijfsterrein" data-carousel-order="14" loading="lazy" />
+            <p class="carousel-caption">Uniek Bestratingen</p>
+          </div>
+          <div class="carousel-slide">
+            <img src="foto/verpleeghuis.jpg" alt="Bestrating bij de entree van een appartementencomplex, met sierbeplanting in potten" data-carousel-order="15" loading="lazy" />
+            <p class="carousel-caption">Uniek Bestratingen</p>
+          </div>
+          <div class="carousel-slide">
+            <img src="foto/kade.jpg" alt="Straatwerk langs het water" data-carousel-order="16" loading="lazy" />
+            <p class="carousel-caption">Uniek Bestratingen</p>
+          </div>
+          <div class="carousel-slide">
+            <img src="foto/goot.jpg" alt="Aanleg van een goot" data-carousel-order="17" loading="lazy" />
+            <p class="carousel-caption">Uniek Bestratingen</p>
+          </div>
+          <div class="carousel-slide">
+            <img src="foto/infrastructuur.jpg" alt="Kunstwerk in de infrastructuur" data-carousel-order="12" loading="lazy" />
+            <p class="carousel-caption">Uniek Bestratingen</p>
+          </div>
+        </div>
+        <button class="carousel-arrow prev" type="button" aria-label="Vorige foto">&#8249;</button>
+        <button class="carousel-arrow next" type="button" aria-label="Volgende foto">&#8250;</button>
+        <div class="carousel-dots"></div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="page" id="page-contact">
+  <!-- Google-beoordelingen: nog geen echte link, sectie tijdelijk verborgen tot bekend is waar het Google-bedrijfsprofiel staat.
+  <section style="background:var(--bg-elevated); border-block:1px solid var(--line);">
+    <div class="wrap reviews-block">
+      <p class="eyebrow">Ervaringen</p>
+      <h2>Benieuwd wat klanten van ons werk vinden?</h2>
+      <p>Bekijk onze beoordelingen op Google voor eerlijke ervaringen van eerdere klanten.</p>
+      <a class="btn btn-secondary" href="#" aria-disabled="true">Bekijk onze Google-beoordelingen</a>
+      <p class="form-note">Link volgt zodra we weten of en waar het Google-bedrijfsprofiel van Uniek Bestratingen staat.</p>
+    </div>
+  </section>
+  -->
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Contact</p>
+        <h1>Offerte of vraag? Neem contact op</h1>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <strong>Uniek Bestratingen</strong>
+          <dl>
+            <div><dt>Contactpersoon</dt><dd>Boudewijn Haslinghuis</dd></div>
+            <div><dt>Mobiel</dt><dd><a href="tel:0654952685">06 - 54 95 26 85</a></dd></div>
+            <div><dt>Adres</dt><dd>Slangekruid 22, 2681 KC Monster</dd></div>
+            <div><dt>KvK</dt><dd>52805832</dd></div>
+            <div><dt>Werkgebied</dt><dd>Westland en omstreken</dd></div>
+          </dl>
+          <a class="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=Slangekruid+22%2C+2681+KC+Monster" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Route uitstippelen in Google Maps
+          </a>
+        </div>
+        <form name="offerte-aanvraag" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/bedankt.html">
+          <input type="hidden" name="form-name" value="offerte-aanvraag" />
+          <p style="display:none">
+            <label>Niet invullen: <input name="bot-field" /></label>
+          </p>
+          <div class="field">
+            <label for="naam">Naam</label>
+            <input id="naam" name="naam" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="telefoon">Telefoonnummer</label>
+            <input id="telefoon" name="telefoon" type="tel" autocomplete="tel" />
+          </div>
+          <div class="field">
+            <label for="email">E-mailadres</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="bericht">Bericht</label>
+            <textarea id="bericht" name="bericht" placeholder="Vertel kort over uw project&hellip;"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit" style="justify-self:start;">Versturen</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>Uniek Bestratingen</h4>
+      <p>Stratenmaker in het Westland sinds 1997.</p>
+      <p>Particulier &amp; zakelijk</p>
+    </div>
+    <div>
+      <h4>Navigatie</h4>
+      <p><a href="#">Home</a></p>
+      <p><a href="#particulieren">Particulieren</a></p>
+      <p><a href="#bedrijven">Bedrijven</a></p>
+      <p><a href="#over-ons">Over ons</a></p>
+      <p><a href="#contact">Contact</a></p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p><a href="tel:0654952685">06 - 54 95 26 85</a></p>
+      <p>Slangekruid 22</p>
+      <p>2681 KC Monster</p>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Uniek Bestratingen</span>
+      <span>KvK 52805832</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox-overlay" id="lightbox-overlay" hidden>
+  <button class="lightbox-close" id="lightbox-close" aria-label="Sluiten" type="button">&times;</button>
+  <img id="lightbox-image" src="" alt="" />
+</div>
+
+<script>
+  (function () {
+    var pages = document.querySelectorAll(".page");
+    var navLinks = document.querySelectorAll("nav a, footer a[href^='#']");
+
+    function pageIdFromHash() {
+      var hash = location.hash.replace("#", "");
+      return hash ? "page-" + hash : "page-home";
+    }
+
+    function showPage() {
+      var id = pageIdFromHash();
+      var found = false;
+      pages.forEach(function (page) {
+        var isMatch = page.id === id;
+        page.classList.toggle("active", isMatch);
+        if (isMatch) found = true;
+      });
+      if (!found) {
+        var home = document.getElementById("page-home");
+        if (home) home.classList.add("active");
+      }
+      navLinks.forEach(function (link) {
+        var linkHash = link.getAttribute("href") === "#" ? "page-home" : "page-" + link.getAttribute("href").replace("#", "");
+        if (linkHash === id || (!found && linkHash === "page-home")) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    window.addEventListener("hashchange", showPage);
+    window.addEventListener("DOMContentLoaded", showPage);
+    showPage();
+
+    var overlay = document.getElementById("lightbox-overlay");
+    var overlayImg = document.getElementById("lightbox-image");
+    var closeBtn = document.getElementById("lightbox-close");
+
+    function openLightbox(img) {
+      overlayImg.src = img.src;
+      overlayImg.alt = img.alt;
+      overlay.hidden = false;
+    }
+    function closeLightbox() {
+      overlay.hidden = true;
+      overlayImg.src = "";
+    }
+
+    closeBtn.addEventListener("click", closeLightbox);
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) closeLightbox();
+    });
+    window.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !overlay.hidden) closeLightbox();
+    });
+
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function setupCarousel(carousel) {
+      var track = carousel.querySelector(".carousel-track");
+      var dotsWrap = carousel.querySelector(".carousel-dots");
+      var prevBtn = carousel.querySelector(".carousel-arrow.prev");
+      var nextBtn = carousel.querySelector(".carousel-arrow.next");
+      if (!track || !dotsWrap || !prevBtn || !nextBtn) return;
+
+      if (carousel.getAttribute("data-carousel-source") === "marked") {
+        var sourceImgs = Array.prototype.slice.call(document.querySelectorAll("img[data-carousel-order]"));
+        sourceImgs.sort(function (a, b) {
+          return Number(a.getAttribute("data-carousel-order")) - Number(b.getAttribute("data-carousel-order"));
+        });
+        sourceImgs.forEach(function (sourceImg, i) {
+          var slide = document.createElement("div");
+          slide.className = "carousel-slide";
+          var img = document.createElement("img");
+          img.src = sourceImg.src;
+          img.alt = sourceImg.alt;
+          img.loading = i === 0 ? "eager" : "lazy";
+          slide.appendChild(img);
+          var caption = document.createElement("p");
+          caption.className = "carousel-caption";
+          caption.textContent = "Uniek Bestratingen";
+          slide.appendChild(caption);
+          track.appendChild(slide);
+        });
+      }
+
+      var slides = Array.prototype.slice.call(track.children);
+      var dots = [];
+      var current = 0;
+      var timer = null;
+
+      slides.forEach(function (slide, i) {
+        var img = slide.querySelector("img");
+        if (img) {
+          slide.addEventListener("click", function () { openLightbox(img); });
+          slide.setAttribute("tabindex", "0");
+          slide.setAttribute("role", "button");
+          slide.setAttribute("aria-label", "Foto vergroten: " + img.alt);
+          slide.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(img); }
+          });
+        }
+
+        var dot = document.createElement("button");
+        dot.type = "button";
+        dot.setAttribute("aria-label", "Ga naar foto " + (i + 1));
+        dot.addEventListener("click", function () { goTo(i); resetTimer(); });
+        dotsWrap.appendChild(dot);
+        dots.push(dot);
+      });
+
+      function goTo(i) {
+        current = (i + slides.length) % slides.length;
+        track.style.transform = "translateX(-" + (current * 100) + "%)";
+        dots.forEach(function (d, di) {
+          if (di === current) { d.setAttribute("aria-current", "true"); } else { d.removeAttribute("aria-current"); }
+        });
+      }
+      function next() { goTo(current + 1); }
+      function prev() { goTo(current - 1); }
+      function startTimer() {
+        if (reduceMotion || slides.length < 2) return;
+        timer = setInterval(next, 7000);
+      }
+      function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+      function resetTimer() { stopTimer(); startTimer(); }
+
+      if (slides.length > 0) {
+        goTo(0);
+        startTimer();
+        prevBtn.addEventListener("click", function () { prev(); resetTimer(); });
+        nextBtn.addEventListener("click", function () { next(); resetTimer(); });
+        carousel.addEventListener("mouseenter", stopTimer);
+        carousel.addEventListener("mouseleave", startTimer);
+        carousel.addEventListener("focusin", stopTimer);
+        carousel.addEventListener("focusout", startTimer);
+      }
+    }
+
+    document.querySelectorAll(".carousel").forEach(setupCarousel);
+  })();
+</script>
+</body>
+</html>
