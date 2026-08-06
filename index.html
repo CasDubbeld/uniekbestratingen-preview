@@ -808,13 +808,9 @@
         if (reduceMotion || slides.length < 2) return;
         timer = setInterval(next, 3500);
       }
-      function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
-
       if (slides.length > 0) {
         goTo(0);
         startTimer();
-        carousel.addEventListener("mouseenter", stopTimer);
-        carousel.addEventListener("mouseleave", startTimer);
       }
     }
 
