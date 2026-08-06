@@ -64,19 +64,6 @@
   .wrap{ max-width:1180px; margin:0 auto; padding-inline:clamp(1.25rem,4vw,2.5rem); }
   .page{ display:none; }
   .page.active{ display:block; }
-  .lightbox-overlay{
-    position:fixed; inset:0; z-index:100; background:rgba(10,11,13,0.92);
-    display:flex; align-items:center; justify-content:center; padding:clamp(1.5rem,5vw,4rem);
-  }
-  .lightbox-overlay[hidden]{ display:none; }
-  .lightbox-overlay img{ max-width:100%; max-height:100%; border-radius:6px; }
-  .lightbox-close{
-    position:absolute; top:1.25rem; right:clamp(1.25rem,4vw,2.5rem);
-    width:2.5rem; height:2.5rem; border-radius:50%; border:1px solid var(--line);
-    background:var(--bg-elevated); color:var(--ink); font-size:1.3rem; line-height:1;
-    cursor:pointer;
-  }
-  .lightbox-close:hover{ border-color:var(--accent); color:var(--accent); }
 
   /* ---------- carousel ---------- */
   .carousel{ position:relative; border-radius:6px; overflow:hidden; border:1px solid var(--line); }
@@ -95,13 +82,6 @@
     color:var(--ink); font-size:0.9rem; font-weight:600;
     padding:2.5rem 1.25rem 1rem;
   }
-  .carousel-arrow{ display:none; }
-  .carousel-dots{ display:none; }
-  .carousel-dots span{
-    display:block; width:0.55rem; height:0.55rem; border-radius:50%;
-    background:rgba(244,243,238,0.4);
-  }
-  .carousel-dots span[aria-current="true"]{ background:var(--accent); }
   .eyebrow{
     font-size:0.75rem; font-weight:700; text-transform:uppercase;
     letter-spacing:0.14em; color:var(--accent);
@@ -354,9 +334,6 @@
       </div>
       <div class="carousel" data-carousel-source="marked">
         <div class="carousel-track"></div>
-        <button class="carousel-arrow prev" type="button" aria-label="Vorige foto">&#8249;</button>
-        <button class="carousel-arrow next" type="button" aria-label="Volgende foto">&#8250;</button>
-        <div class="carousel-dots"></div>
       </div>
     </div>
   </section>
@@ -453,9 +430,6 @@
             <p class="carousel-caption">Uniek Bestratingen</p>
           </div>
         </div>
-        <button class="carousel-arrow prev" type="button" aria-label="Vorige foto">&#8249;</button>
-        <button class="carousel-arrow next" type="button" aria-label="Volgende foto">&#8250;</button>
-        <div class="carousel-dots"></div>
       </div>
     </div>
   </section>
@@ -584,9 +558,6 @@
             <p class="carousel-caption">Uniek Bestratingen</p>
           </div>
         </div>
-        <button class="carousel-arrow prev" type="button" aria-label="Vorige foto">&#8249;</button>
-        <button class="carousel-arrow next" type="button" aria-label="Volgende foto">&#8250;</button>
-        <div class="carousel-dots"></div>
       </div>
     </div>
   </section>
@@ -683,11 +654,6 @@
   </div>
 </footer>
 
-<div class="lightbox-overlay" id="lightbox-overlay" role="dialog" aria-modal="true" aria-label="Fotovergroting" hidden>
-  <button class="lightbox-close" id="lightbox-close" aria-label="Sluiten" type="button">&times;</button>
-  <img id="lightbox-image" src="" alt="" />
-</div>
-
 <script>
   (function () {
     var pages = document.querySelectorAll(".page");
@@ -725,43 +691,11 @@
     window.addEventListener("DOMContentLoaded", showPage);
     showPage();
 
-    var overlay = document.getElementById("lightbox-overlay");
-    var overlayImg = document.getElementById("lightbox-image");
-    var closeBtn = document.getElementById("lightbox-close");
-    var lastFocused = null;
-
-    function openLightbox(img) {
-      lastFocused = document.activeElement;
-      overlayImg.src = img.src;
-      overlayImg.alt = img.alt;
-      overlay.hidden = false;
-      closeBtn.focus();
-    }
-    function closeLightbox() {
-      overlay.hidden = true;
-      overlayImg.src = "";
-      if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
-      lastFocused = null;
-    }
-
-    closeBtn.addEventListener("click", closeLightbox);
-    overlay.addEventListener("click", function (e) {
-      if (e.target === overlay) closeLightbox();
-    });
-    window.addEventListener("keydown", function (e) {
-      if (overlay.hidden) return;
-      if (e.key === "Escape") closeLightbox();
-      if (e.key === "Tab") { e.preventDefault(); closeBtn.focus(); }
-    });
-
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function setupCarousel(carousel) {
       var track = carousel.querySelector(".carousel-track");
-      var dotsWrap = carousel.querySelector(".carousel-dots");
-      var prevBtn = carousel.querySelector(".carousel-arrow.prev");
-      var nextBtn = carousel.querySelector(".carousel-arrow.next");
-      if (!track || !dotsWrap || !prevBtn || !nextBtn) return;
+      if (!track) return;
 
       if (carousel.getAttribute("data-carousel-source") === "marked") {
         var sourceImgs = Array.prototype.slice.call(document.querySelectorAll("img[data-carousel-order]"));
@@ -785,28 +719,22 @@
       }
 
       var slides = Array.prototype.slice.call(track.children);
-      var dots = [];
       var current = 0;
-      var timer = null;
 
-      slides.forEach(function () {
-        var dot = document.createElement("span");
-        dot.setAttribute("aria-hidden", "true");
-        dotsWrap.appendChild(dot);
-        dots.push(dot);
-      });
+      function preload(i) {
+        var img = slides[(i + slides.length) % slides.length].querySelector("img");
+        if (img && !img.complete) { new Image().src = img.src; }
+      }
 
       function goTo(i) {
         current = (i + slides.length) % slides.length;
         track.style.transform = "translateX(-" + (current * 100) + "%)";
-        dots.forEach(function (d, di) {
-          if (di === current) { d.setAttribute("aria-current", "true"); } else { d.removeAttribute("aria-current"); }
-        });
+        preload(current + 1);
       }
       function next() { goTo(current + 1); }
       function startTimer() {
         if (reduceMotion || slides.length < 2) return;
-        timer = setInterval(next, 3500);
+        setInterval(next, 3500);
       }
       if (slides.length > 0) {
         goTo(0);
